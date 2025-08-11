@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>আমার YouTube ভিডিও লিস্ট</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="image/logo.jpg" alt="logo" class="logo">
+            <h1>Ai History Place</h1>
+            <div class="team-image">
+                <div class="team-member-wrapper">
+                    <img src="image/jewel.jpg" alt="jewel" class="team-member">
+                </div>
+                <div class="team-member-wrapper">
+                    <img src="image/mosthafa.jpg" alt="mosthafa" class="team-member">
+                </div>
+
+
+
+            </div>
+
+            <!-- 🔍 সার্চ ইনপুট -->
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="🔍 ভিডিও খুঁজুন..." oninput="searchVideos()" />
+            </div>
+
+
+
+
+        </div>
+
+        <input type="text" id="youtubeLink" placeholder="YouTube লিংক দিন">
+        <button onclick="embedVideo()">ভিডিও যোগ করো</button>
+        <button onclick="window.location.reload()" class="refresh-btn">🔄 রিফ্রেশ</button>
+        <div id="videoContainer"></div>
+    </div>
+
+
+    <script>
+        function searchVideos() {
+            const input = document.getElementById("searchInput").value.trim().toLowerCase();
+
+            const convertedInput = phoneticToBangla(input); // phonetic থেকে বাংলা
+
+            const allCards = document.querySelectorAll(".video-card");
+
+            allCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                if (cardText.includes(input) || cardText.includes(convertedInput)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+
+    </script>
+    <script src="phoneticMap.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
